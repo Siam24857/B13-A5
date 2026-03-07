@@ -23,7 +23,7 @@ const renderCards = (ones) => {
         const allcono = document.createElement("div")
 
         allcono.innerHTML = `
-        <div onclick="my_modal_1(${element.id}).showModal()" class="card p-4 shadow-lg rounded-lg border-t-4 border-[#00A96E]">
+        <div onclick="openModal(${element.id})" class="card p-4 shadow-lg rounded-lg border-t-4 border-[#00A96E] cursor-pointer">
             <div class="flex justify-between mb-4">
                 <img src="assets/Open-Status.png" alt="" class="h-6">
                 <div class="bg-[#FEECEC] rounded-lg p-1 text-[#EF4444]">${element.priority}</div>
@@ -101,14 +101,8 @@ const changeFilter = (id) => {
     }
 }
 
-// Add Event Listeners for Buttons
-document.getElementById('all').addEventListener('click', () => changeFilter('all'))
-document.getElementById('open').addEventListener('click', () => changeFilter('open'))
-document.getElementById('close').addEventListener('click', () => changeFilter('close'))
-
-// Initial Fetch
-
-const my_modal_1 = async (id) => {
+// Global function to open modal (called from onclick)
+window.openModal = async (id) => {
     try {
         const response = await fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`);
         const data = await response.json();
@@ -123,33 +117,46 @@ const modaboxs = document.getElementById('modalbox');
 
 const modadettai = (details) => {
     modaboxs.innerHTML = `
-        <h3 class="text-lg font-bold mb-4">Fix broken image uploads</h3>
-        <div class="flex gap-3">
-            <button class="btn btn-active btn-success rounded-2xl">Opened</button>
+        <h3 class="text-lg font-bold mb-4">${details.title}</h3>
+        <div class="flex flex-wrap gap-3 mb-1 items-center">
+            <button class="btn btn-active ${details.status === 'open' ? 'btn-success' : 'btn-error'} rounded-2xl">${details.status === 'open' ? 'Opened' : 'Closed'}</button>
+            <p class="text-[#64748B] mt-1"> • Opened by ${details.author} • ${new Date(details.createdAt).toLocaleDateString()}</p>
         </div>
-        <p class="text-[#64748B] mt-1"> • Opened by Fahim Ahmed • 22/02/2026</p>
         <div class="flex gap-2 pt-4 mb-3">
             <div class="label1 flex gap-2 h-6 items-center text-[#EF4444] bg-[#FECACA] rounded-full px-3 w-fit">
                 <i class="fa-solid fa-bug"></i>
-                <span>lert</span>
+                <span>${details.labels[0]}</span>
             </div>
             <div class="text-[#D97706] bg-[#FDE68A] rounded-full flex items-center gap-2 px-3 py-1 whitespace-nowrap w-fit line-clamp-1">
                 <i class="fa-regular fa-life-ring"></i>
-                <span>okbir</span>
+                <span>${details.labels[1] ? details.labels[1] : 'that is wrong'}</span>
             </div>
         </div>
-        <p class="text-[#64748B]">The navigation menu doesn't collapse properly on mobile devices. Need to fix the responsive behavior.</p>
+        <p class="text-[#64748B]">${details.description}</p>
         <div class="mt-4 flex justify-between">
             <div>
                 <p class="text-[#64748B]">Assignee:</p>
-                <p class="text-[16px] font-semibold">Fahim Ahmed</p>
+                <p class="text-[16px] font-semibold">${details.assignee || 'Unassigned'}</p>
             </div>
             <div>
                 <p class="text-[#64748B]">Priority:</p>
-                <div class="text-[#FEECEC] rounded-xl p-2 bg-[#EF4444]">High</div>
+                <div class="text-white rounded-xl px-3 py-1 ${details.priority === 'High' ? 'bg-[#EF4444]' : details.priority === 'Medium' ? 'bg-[#F59E0B]' : 'bg-[#10B981]'}">${details.priority}</div>
             </div>
+        </div>
+        <div class="modal-action">
+            <form method="dialog">
+                <button class="btn">Close</button>
+            </form>
         </div>
     `;
 };
 
-contaner()
+// Add Event Listeners for Buttons
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('all').addEventListener('click', () => changeFilter('all'))
+    document.getElementById('open').addEventListener('click', () => changeFilter('open'))
+    document.getElementById('close').addEventListener('click', () => changeFilter('close'))
+    
+    // Initial Fetch
+    contaner()
+});
