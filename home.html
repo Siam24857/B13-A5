@@ -36,8 +36,7 @@
             <button id="open" onclick="change('open')" class="btn flex-1 sm:flex-none">Open</button>
             <button id="close" onclick="change('close')" class="btn flex-1 sm:flex-none">Close</button>
         </div>
-
-        <!-- Issue Summary -->
+       
         <div class="p-4 shadow-lg container mx-auto rounded-[10px] flex flex-col sm:flex-row justify-between gap-3 mt-4 mb-4">
             <div class="flex gap-3 items-center">
                 <img src="assets/Aperture.png" class="bg-[#ECE4FF] p-3 rounded-full" alt="">
@@ -55,17 +54,21 @@
                 </h2>
             </div>
         </div>
+ <div  id="loadind" class="flex justify-center items-center mb-17  hidden"> 
 
-        <!-- Issues Container -->
+         <span class="loading loading-dots loading-xl w-[100px] mx-auto "></span>
+       </div> 
+
+       
         <section id="container" class="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            <!-- Cards injected by JS -->
+         
         </section>
     </section>
 
 <section>
     <dialog id="my_modal_1" class="modal">
         <div id="modalbox" class="modal-box">
-            <!-- Content will be injected by JavaScript -->
+           
         </div>
     </dialog>
 </section>

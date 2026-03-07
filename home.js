@@ -1,23 +1,38 @@
-// Global variable to store fetched issues
+const loading = document.getElementById('loadind')
+
+const loads = (value) => {
+    if(value === true){
+        loading.classList.remove('hidden')
+    } else {
+        loading.classList.add('hidden')
+    }
+}
+
+// Test the loading function
+loads(false)
+
 let allData = [];
 
 // Fetch Issues from API
 const contaner = async () => {
     try {
+        loads(true) // Show loading before fetch
         const res = await fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
         const data = await res.json()
         allData = data.data
         renderCards(allData)
         updateNumber(allData.length)
+        loads(false) // Hide loading after fetch
     } catch (err) {
         console.error("Error fetching issues:", err)
+        loads(false) // Hide loading even if there's an error
     }
 }
 
 // Function to render cards
 const renderCards = (ones) => {
     const allcontainer = document.getElementById('container')
-    allcontainer.innerHTML = ""
+    allcontainer.innerHTML = " "
 
     ones.forEach(element => {
         const allcono = document.createElement("div")
@@ -104,13 +119,16 @@ const changeFilter = (id) => {
 // Fixed search function
 const searcbox = async (searchText) => {
     try {
+        loads(true) // Show loading before search
         const res = await fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${searchText}`)
         const data = await res.json()
         console.log(data.data)
         renderCards(data.data)
         updateNumber(data.data.length)
+        loads(false) // Hide loading after search
     } catch (err) {
         console.error("Error fetching issues:", err)
+        loads(false) // Hide loading even if there's an error
     }
 }
 
@@ -123,16 +141,21 @@ document.getElementById('secrh-btn').addEventListener("click", () => {
 // Global function to open modal (called from onclick)
 window.openModal = async (id) => {
     try {
+        loads(true) // Show loading before fetching modal data
         const response = await fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`);
         const data = await response.json();
         modadettai(data.data);
+        loads(false) // Hide loading after data is loaded
         document.getElementById('my_modal_1').showModal();
     } catch (error) {
         console.error("Error fetching issue:", error);
+        loads(false) // Hide loading even if there's an error
     }
 };
-
+ 
+    
 const modaboxs = document.getElementById('modalbox');
+ 
 
 const modadettai = (details) => {
     modaboxs.innerHTML = `
