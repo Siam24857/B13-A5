@@ -1,0 +1,23 @@
+ 
+  1️⃣ What is the difference between var, let, and const? 
+  = This README covers many important JS concepts including variable declarations, operators, 
+  array methods, functions, and string handling.
+
+
+  2️⃣ What is the spread operator (...)? -
+  = The spread operator ... allows you to expand elements of an array, object,  iterable     
+      individual elements.
+
+
+  3️⃣ What is the difference between map(), filter(), and forEach()? -
+  = difference Between map(), filter(), and forEach()
+    map()	 = Transforms each element and returns a new array
+    filter()	 = Selects elements based on a condition
+    forEach()   =
+
+
+
+
+  4️⃣ What is an arrow function? -
+  = Arrow functions are a shorter syntax for writing functions.
+  5️⃣ What are template literals?

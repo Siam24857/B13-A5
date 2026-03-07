@@ -31,6 +31,7 @@ const contaner = async () => {
 
 // Function to render cards
 const renderCards = (ones) => {
+    loads(true)
     const allcontainer = document.getElementById('container')
     allcontainer.innerHTML = " "
 
@@ -69,6 +70,7 @@ const renderCards = (ones) => {
             </div>
         </div>
         `
+        loads(false)
 
         const card = allcono.querySelector(".card")
         const high = allcono.querySelector(".label1")
