@@ -13,11 +13,13 @@
   = difference Between map(), filter(), and forEach()
     map()	 = Transforms each element and returns a new array
     filter()	 = Selects elements based on a condition
-    forEach()   =
+    forEach()   = Performs an action on each element no return.
 
 
 
 
   4️⃣ What is an arrow function? -
   = Arrow functions are a shorter syntax for writing functions.
+
   5️⃣ What are template literals?
+  = emplate literals allow embedding variables and expressions inside strings easily.
