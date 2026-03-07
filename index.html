@@ -28,29 +28,41 @@ wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Poppins:ital,wght@
 900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" 
 rel="stylesheet">
 
-<style>
-    .rigth{
-        justify-content: end;
-    }
-    body{
-        background-color: aquamarine;
-    }
-</style>
-
-
 </head>
-<body id="mon" class="p-76">
+<body class=" bg-[#F8FAFC]">
+       
+ <section class="flex justify-center items-center pt-[80px]  bg-[#F8FAFC]">
+    <div class=" p-8 shadow-2xl space-y-[24px] mx-auto">
+        <div>
+            <img src="assets/github-logo.png" class="w-[100px] h-[100px] mx-auto" alt="">
+            <h2 class="text-[24px] font-semibold text-center  mt-6 mb-1">GitHub Issues Tracker</h2>
+            <p class="text-[#64748B] text-center">Sign in to manage your issues</p>
+        </div>
+        <div>
+            <fieldset class=" fieldset">
+   
 
-    <section id="load" class="flex justify-center items-center  ">
-        <div id="container" class="bg-blue-500 w-[400px] h-[200px] flex rounded-full items-center">
-           <div id="button" class="bg-amber-500 h-[190px] w-[200px] rounded-full">
-            
-           </div>
+  <label class="  text-[14px] font-semibold">Username</label>
+  <input type="email" id="user-bt" class="input w-full" placeholder="Enter Username" />
+  <p class="text-[#4A00FF]">Default: admin</p>
+
+  <label class="   text-[14px] font-semibold">Password</label>
+  <input type="password" id="pass-bt" class="input w-full" placeholder="Enter Password" />
+<p class="text-[#4A00FF]">Default: admin123</p>
+  <button id="log-btn" class="btn btn-primary mt-4">Sign In</button>
+</fieldset>
         </div>
 
-    </section>
+        <div class="text-center flex"><div class="bg-[#E4E4E7] h-[1px] mt-[13px] w-[210px]"></div><div class="w-[23px]">OR</div><div class="bg-[#E4E4E7] h-[1px] mt-[13px] w-[210px]"></div></div>
+        <div class="text-center">
+            <p class="text-[#64748B] mb-8">Demo Credentials:</p>
+            <h2 class="text-[14px] font-semibold">Username: admin</h2>
+            <h2 class="text-[14px] font-semibold">Password: admin123</h2>
 
+        </div>
 
+    </div>
+ </section>
 
     <script src="Script.js"></script>
 </body>

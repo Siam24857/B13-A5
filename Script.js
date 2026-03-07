@@ -1,35 +1,21 @@
+const users = document.getElementById('user-bt')
+const pass = document.getElementById('pass-bt')
 
+document.getElementById('log-btn').addEventListener(
+     "click", bntnon = () => {
 
-
- let count = 0;
-
-const buttons = document.getElementById('button') .addEventListener("click", ball = () =>{
-   
-    count++;                 // 1+1+1 করে বাড়বে
-    
-    
-
-     const bg = document.getElementById('container')
-     const mons = document.getElementById('mon')
-     if(count % 2 === 0){
-          bg.classList.add('rigth')
-          mons.style.backgroundColor = 'black'
-          
-          console.log(count)
-        
-
+          console.log("ok")
+       if(users.value === 'admin' && pass.value === 'admin123' ){
+           
+           window.location.href = "home.html"
+         }
+         else{
+          alert("wrong")
+         }
      }
-    else {
-         bg.classList.remove('rigth')
-         mons.style.backgroundColor = 'white'
-         console.log(count)
-     }
-    
-
-});
+)
 
 
- 
 
  
  
