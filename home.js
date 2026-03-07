@@ -101,6 +101,25 @@ const changeFilter = (id) => {
     }
 }
 
+// Fixed search function
+const searcbox = async (searchText) => {
+    try {
+        const res = await fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${searchText}`)
+        const data = await res.json()
+        console.log(data.data)
+        renderCards(data.data)
+        updateNumber(data.data.length)
+    } catch (err) {
+        console.error("Error fetching issues:", err)
+    }
+}
+
+// Fixed search event listener
+document.getElementById('secrh-btn').addEventListener("click", () => {
+    const searchValue = document.getElementById('secr-value').value
+    searcbox(searchValue)
+})
+
 // Global function to open modal (called from onclick)
 window.openModal = async (id) => {
     try {
